@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover, shrink-to-fit=no">
+  <title>韩学 ❤️ 张娅 · 时光情书</title>
+  <!-- 优雅字体 & 图标库 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(155deg, #f9e5eb 0%, #fbeef2 30%, #fff5f7 80%);
+      font-family: 'Quicksand', sans-serif;
+      color: #3e2c30;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 1.2rem 0.8rem 1.8rem;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 梦幻漂浮背景元素 */
+    body::before {
+      content: "❤️";
+      position: fixed;
+      font-size: 15rem;
+      bottom: -30px;
+      right: -30px;
+      opacity: 0.05;
+      transform: rotate(15deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: "✨";
+      position: fixed;
+      font-size: 10rem;
+      top: 10px;
+      left: -20px;
+      opacity: 0.05;
+      transform: rotate(-20deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      max-width: 500px;  /* 移动端优先宽度，更像H5卡片流 */
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* 玻璃卡片 —— 更细腻的毛玻璃 */
+    .glass-card {
+      background: rgba(255, 250, 245, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 225, 225, 0.55);
+      border-radius: 42px;
+      box-shadow: 0 20px 40px -12px rgba(190, 100, 120, 0.18), 0 6px 18px rgba(240, 170, 170, 0.1), inset 0 1px 0 rgba(255,255,255,0.6);
+      padding: 1.8rem 1.5rem;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 28px 48px -14px rgba(200, 110, 130, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* 标题区域 */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .names {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 12vw, 4.8rem);
+      font-weight: 700;
+      color: #9b4b5c;
+      text-shadow: 4px 4px 16px rgba(200, 110, 130, 0.2);
+      letter-spacing: 2px;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.2rem 1rem;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      color: #da6278;
+      font-size: 1.1em;
+      animation: heartbeat 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 6px 8px rgba(210, 80, 100, 0.2));
+      margin: 0 0.1rem;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.2); }
+      50% { transform: scale(1.08); }
+    }
+
+    .sub-caption {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #846066;
+      letter-spacing: 3px;
+      background: rgba(255, 240, 240, 0.5);
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(235, 170, 180, 0.4);
+      margin-top: 0.5rem;
+    }
+
+    /* 爱情计时器 —— 核心卡片 */
+    .timer-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .love-timer-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .since-badge {
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: #a15f6e;
+      background: rgba(255, 245, 240, 0.7);
+      padding: 0.35rem 1.5rem;
+      border-radius: 40px;
+      backdrop-filter: blur(6px);
+      display: inline-block;
+      margin-bottom: 1.4rem;
+      border: 1px solid #f0c7cf;
+      box-shadow: 0 2px 8px rgba(190, 120, 130, 0.1);
+    }
+
+    .days-counter {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 3.8rem;
+      color: #914c5c;
+      line-height: 1.2;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.8rem;
+    }
+
+    .big-number {
+      font-size: 6rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #b16171, #c97a8a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 14px rgba(180, 90, 110, 0.2);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .days-label {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #765158;
+      margin-left: 0.2rem;
+    }
+
+    .timer-meta {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      color: #6e4b55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-meta i {
+      color: #d4667a;
+    }
+
+    .detail-time-box {
+      margin-top: 0.9rem;
+      font-size: 1.1rem;
+      background: rgba(255, 235, 240, 0.5);
+      padding: 0.4rem 1.5rem;
+      border-radius: 50px;
+      backdrop-filter: blur(6px);
+      display: inline-block;
+      border: 1px solid rgba(215, 150, 160, 0.3);
+      color: #784d58;
+      font-weight: 500;
+    }
+
+    .detail-time-box i {
+      margin-right: 6px;
+      color: #c76478;
+    }
+
+    /* 双人简介卡片 */
+    .couple-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .person-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.8rem 0.8rem;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(145deg, #f3ced8, #fce1e8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 14px 18px -8px rgba(170, 100, 110, 0.25);
+      color: #a24e60;
+      font-size: 3rem;
+      font-weight: 600;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .person-card h3 {
+      font-size: 2.1rem;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      color: #874a58;
+      margin-bottom: 0.25rem;
+    }
+
+    .person-bio {
+      font-size: 0.95rem;
+      color: #684a52;
+      margin: 0.5rem 0;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .person-quote {
+      margin-top: 0.8rem;
+      font-style: italic;
+      color: #9a5d6c;
+      background: rgba(250, 230, 235, 0.6);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid #f5ced6;
+    }
+
+    /* 故事卡片 */
+    .story-card {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .story-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      color: #9b4b5c;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .story-content {
+      font-size: 1.15rem;
+      max-width: 400px;
+      margin: 0 auto;
+      color: #513b41;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .story-content i {
+      color: #cf6f83;
+      margin: 0 5px;
+    }
+
+    /* 甜蜜瞬间网格 */
+    .moments-section {
+      margin-bottom: 2.2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #8e4758;
+      font-weight: 600;
+    }
+
+    .section-header i {
+      font-size: 2rem;
+      color: #cf6f83;
+      opacity: 0.9;
+    }
+
+    .moments-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.3rem;
+    }
+
+    /* 平板或大屏可变为两列，但H5一列最美 */
+    @media (min-width: 640px) {
+      .moments-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .wrapper {
+        max-width: 700px;
+      }
+    }
+
+    .moment-item {
+      background: rgba(255, 250, 245, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 36px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 215, 215, 0.55);
+      transition: all 0.2s;
+      box-shadow: 0 10px 20px -8px rgba(160, 90, 100, 0.12);
+    }
+
+    .moment-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #bc6c7e;
+      background: rgba(255, 240, 240, 0.6);
+      width: 75px;
+      height: 75px;
+      line-height: 75px;
+      border-radius: 28px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 8px 12px -6px rgba(150, 80, 90, 0.1);
+    }
+
+    .moment-item h4 {
+      font-size: 1.6rem;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 600;
+      color: #814755;
+      margin-bottom: 0.5rem;
+    }
+
+    .moment-desc {
+      color: #5f454c;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    /* 爱的宣言 */
+    .vows {
+      margin: 2.2rem 0 1.5rem;
+    }
+
+    .vow-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .vow-text {
+      font-size: 1.9rem;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 600;
+      color: #9b4b5c;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+
+    .vow-signature {
+      font-size: 1.2rem;
+      color: #77535d;
+      letter-spacing: 2px;
+    }
+
+    .love-tag {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .love-tag span {
+      background: rgba(230, 170, 180, 0.25);
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+      border: 1px solid #f0c0ca;
+    }
+
+    /* 页脚 */
+    .footer {
+      text-align: center;
+      margin-top: 2.2rem;
+      color: #7d5a63;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-weight: 500;
+    }
+
+    .footer i {
+      color: #cf6f83;
+    }
+
+    .floating-heart {
+      display: inline-block;
+      animation: floatHeart 3s infinite alternate;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .accent-text {
+      color: #b15e70;
+      font-weight: 600;
+    }
+
+    .divider {
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #e7aab6, #d68594, #e7aab6, transparent);
+      margin: 0.8rem auto;
+      border-radius: 10px;
+    }
+
+    /* 额外微调 */
+    .timer-meta i.fa-heart {
+      margin: 0 2px;
+    }
+
+    /* 确保触摸友好 */
+    button, .clickable {
+      cursor: pointer;
+    }
+
+    /* 极窄屏优化 */
+    @media (max-width: 380px) {
+      .big-number { font-size: 5rem; }
+      .days-counter { font-size: 3.2rem; }
+      .glass-card { padding: 1.5rem 1rem; }
+      .names { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- 主视觉 -->
+  <div class="hero">
+    <div class="names">
+      <span>韩学</span>
+      <span class="heart-beat"><i class="fas fa-heart"></i></span>
+      <span>张娅</span>
+    </div>
+    <div class="sub-caption">
+      <i class="fas fa-infinity" style="margin-right: 6px;"></i> 韩学 & 张娅 · 永远热恋 <i class="fas fa-infinity" style="margin-left: 6px;"></i>
+    </div>
+    <div class="divider"></div>
+  </div>
+
+  <!-- 爱情计时器 (起始: 2022.06.02 11:59) -->
+  <section class="timer-section">
+    <div class="glass-card love-timer-card">
+      <div class="since-badge">
+        <i class="far fa-calendar-check" style="margin-right: 8px;"></i> SINCE 2022.06.02 11:59
+      </div>
+      <div class="days-counter">
+        <span class="big-number" id="daysCount">----</span>
+        <span class="days-label">天</span>
+      </div>
+      <div class="timer-meta">
+        <span><i class="fas fa-heart" style="color: #d4667a;"></i> 韩学 ❤️ 张娅</span>
+        <span><i class="far fa-clock"></i> 每秒都珍贵</span>
+      </div>
+      <!-- 精确到秒的累计时间 -->
+      <div class="detail-time-box" id="detailTimeBox">
+        <i class="fas fa-hourglass-half"></i>
+        <span id="detailTime">0天 0时 0分 0秒</span>
+      </div>
+      <div style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7; letter-spacing: 2px;">
+        ✦ 从那个夏天开始 ✦
+      </div>
+    </div>
+  </section>
+
+  <!-- 双人简介 -->
+  <div class="couple-intro">
+    <div class="glass-card person-card">
+      <div class="avatar">韩</div>
+      <h3>韩学</h3>
+      <div class="person-bio">
+        <i class="fas fa-mars" style="margin-right: 5px; color:#b86b7d;"></i> 温柔 · 细腻 · 长情
+      </div>
+      <div class="person-quote">
+        “想把世间美好都予你”
+      </div>
+    </div>
+    <div class="glass-card person-card">
+      <div class="avatar">娅</div>
+      <h3>张娅</h3>
+      <div class="person-bio">
+        <i class="fas fa-venus" style="margin-right: 5px; color:#c47a8a;"></i> 明媚 · 爱笑 · 勇敢
+      </div>
+      <div class="person-quote">
+        “你是我最浪漫的归宿”
+      </div>
+    </div>
+  </div>
+
+  <!-- 我们的故事 -->
+  <section class="story-card glass-card">
+    <div class="story-title">
+      <i class="fas fa-feather-alt"></i>  相遇·相知  <i class="fas fa-feather-alt"></i>
+    </div>
+    <div class="story-content">
+      <i class="fas fa-quote-left" style="margin-right: 6px;"></i> 
+      从2022年那个微风初夏开始，韩学与张娅把平凡日子写成诗。一起看过的晚霞、吃过的甜品、深夜的电话，都是爱的注脚。
+      <i class="fas fa-quote-right" style="margin-left: 6px;"></i>
+    </div>
+    <div style="margin-top: 1.4rem;">
+      <span class="accent-text"><i class="fas fa-map-pin"></i> 坐标：彼此身边 · 心上</span>
+    </div>
+  </section>
+
+  <!-- 甜蜜瞬间（三卡片） -->
+  <section class="moments-section">
+    <div class="section-header">
+      <i class="fas fa-camera-retro"></i>
+      <h2>甜蜜珍藏</h2>
+      <i class="fas fa-heart"></i>
+    </div>
+    <div class="moments-grid">
+      <div class="moment-item">
+        <div class="moment-icon">
+          <i class="fas fa-ice-cream"></i>
+        </div>
+        <h4>第一支冰淇淋</h4>
+        <div class="moment-desc">韩学记得娅娅喜欢草莓味，娅娅笑他嘴角沾了奶油。</div>
+      </div>
+      <div class="moment-item">
+        <div class="moment-icon">
+          <i class="fas fa-music"></i>
+        </div>
+        <h4>共享耳机</h4>
+        <div class="moment-desc">傍晚的公园，一人一只耳机，歌单里都是心动。</div>
+      </div>
+      <div class="moment-item">
+        <div class="moment-icon">
+          <i class="fas fa-mountain-sun"></i>
+        </div>
+        <h4>山顶日出</h4>
+        <div class="moment-desc">凌晨四点出发，云海前拥抱，约定每一年都要来。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 爱的宣言 -->
+  <section class="vows">
+    <div class="glass-card vow-card">
+      <div class="vow-text">
+        <i class="fas fa-heart" style="font-size: 1.6rem; margin: 0 8px; color: #d4667a;"></i> 
+        韩学 ❤️ 张娅 
+        <i class="fas fa-heart" style="font-size: 1.6rem; margin: 0 8px; color: #d4667a;"></i>
+      </div>
+      <div style="font-size: 1.8rem; margin: 0.5rem 0; font-family: 'Dancing Script'; font-weight: 600; color: #a15466;">
+        “朝暮与年岁并往”
+      </div>
+      <div class="vow-signature">
+        —— 然后一同行至天光
+      </div>
+      <div class="love-tag">
+        <span><i class="far fa-kiss-wink-heart"></i> 韩学 爱 张娅</span>
+        <span><i class="far fa-kiss-wink-heart"></i> 张娅 爱 韩学</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <i class="far fa-copyright"></i> 韩学 & 张娅 专属
+    <span class="floating-heart"><i class="fas fa-heart"></i></span>
+    <span>每一天都是纪念日</span>
+    <span class="floating-heart"><i class="fas fa-heart"></i></span>
+    <span id="currentYear"></span>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // ---------- 💕 重要起始时间：2022年6月2日 11:59 ----------
+    // 注意月份从0开始，5代表六月
+    const START_DATE = new Date(2022, 5, 2, 11, 59, 0);
+    
+    // DOM 元素
+    const daysCountEl = document.getElementById('daysCount');
+    const detailTimeEl = document.getElementById('detailTime');
+    const yearSpan = document.getElementById('currentYear');
+    
+    // 补零函数 (两位数)
+    const pad = (num) => String(num).padStart(2, '0');
+    
+    // 更新计时器 (每秒刷新)
+    function updateLoveTimer() {
+      const now = new Date();
+      const diffMs = now - START_DATE;
+      
+      // 防止时间异常 (如果系统时间早于开始时间)
+      if (diffMs < 0) {
+        if (daysCountEl) daysCountEl.textContent = '0';
+        if (detailTimeEl) detailTimeEl.textContent = '0天 0时 0分 0秒';
+        return;
+      }
+      
+      // 计算总天数 (用于大数字展示)
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      
+      // 计算剩余的小时、分钟、秒
+      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+      
+      // 更新大数字天数
+      if (daysCountEl) {
+        daysCountEl.textContent = totalDays;
+      }
+      
+      // 更新详细时间 (格式: X天 X时 X分 X秒)
+      if (detailTimeEl) {
+        detailTimeEl.textContent = `${totalDays}天 ${pad(hours)}时 ${pad(minutes)}分 ${pad(seconds)}秒`;
+      }
+    }
+    
+    // 立即执行一次
+    updateLoveTimer();
+    
+    // 每秒更新 (让时分秒动起来，更显精致)
+    const timerInterval = setInterval(updateLoveTimer, 1000);
+    
+    // 年份显示
+    if (yearSpan) {
+      yearSpan.textContent = new Date().getFullYear();
+    }
+    
+    // ---------- 轻互动彩蛋 (点击爱心或标题) ----------
+    const heartBeat = document.querySelector('.heart-beat');
+    if (heartBeat) {
+      heartBeat.addEventListener('click', function(e) {
+        const currentDays = daysCountEl ? daysCountEl.textContent : '许多';
+        alert(`💗 韩学 & 张娅 💗\n已经相爱 ${currentDays} 天啦！\n未来还要一起走很久很久～`);
+      });
+    }
+    
+    // 点击详细时间框也可以弹出祝福
+    const detailBox = document.querySelector('.detail-time-box');
+    if (detailBox) {
+      detailBox.style.cursor = 'pointer';
+      detailBox.addEventListener('click', () => {
+        alert(`✨ 从2022.06.02 11:59 到现在 ✨\n${detailTimeEl ? detailTimeEl.textContent : ''}\n爱是细水长流～`);
+      });
+    }
+    
+    // 宣言卡片上的爱心点击
+    const vowHearts = document.querySelectorAll('.vow-text .fa-heart');
+    vowHearts.forEach(heart => {
+      heart.addEventListener('click', () => {
+        alert('🌸 韩学 ❤️ 张娅 🌸\n牵手第 ' + (daysCountEl?.textContent || '') + ' 天，幸福持续加载中……');
+      });
+    });
+
+    // 清理定时器 (理论不需要，但保留良好习惯)
+    window.addEventListener('beforeunload', function() {
+      clearInterval(timerInterval);
+    });
+    
+  })();
+</script>
+<!-- 增加一点浪漫细节：所有卡片内的图标都带一丝灵动 -->
+</body>
+</html>
